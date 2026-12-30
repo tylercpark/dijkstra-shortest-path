@@ -1,0 +1,6 @@
+*.o
+*.exe
+out_*.txt
+err_*.txt
+tests/
+run_tests.sh
