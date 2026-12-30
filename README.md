@@ -53,6 +53,8 @@ The heap starts with only the source vertex. Each vertex is added to the heap on
 
 The total is O((V + E) log V). For a connected graph this simplifies to O(E log V), because there are at least V - 1 edges.
 
+The min-heap stores the pointers to vertices, and each vertex keeps its current heap position. When a shorter path is found, decrease-key does not need to search through the whole heap for the element. This keeps the decrease key operation bounded by O(logV).
+
 ## Memory leak I fixed
 
 Freeing the head of a linked list first lost the pointer to the rest of the list. I fixed it by moving to the next node before freeing the previous one.
